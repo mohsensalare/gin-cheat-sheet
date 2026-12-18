@@ -2,7 +2,7 @@
 
 English | [فارسی](Readme_fa.md)
 
-Web version with dark mode: open [index.html](index.html) in a browser. After changing a README, rebuild it with `uv run web/build.py`.
+[Web version with dark mode](https://mohsensalare.github.io/gin-cheat-sheet/#en) (source: [index.html](index.html)). After changing a README, rebuild it with `uv run web/build.py`.
 
 This guide rebuilds the book shop API from [drf-cheat-sheet](https://github.com/mohsensalare/drf-cheat-sheet) in Gin. Each topic shows the Python code first, then the Go equivalent right below it.
 

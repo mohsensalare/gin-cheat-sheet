@@ -4,7 +4,7 @@
 
 [English](Readme.md) | فارسی
 
-نسخه‌ی وب با دارک مود: فایل [index.html](index.html) را در مرورگر باز کنید. بعد از تغییر README، با `uv run web/build.py` دوباره بسازیدش.
+[نسخه‌ی وب با دارک مود](https://mohsensalare.github.io/gin-cheat-sheet/#fa) (فایلش: [index.html](index.html)). بعد از تغییر README، با `uv run web/build.py` دوباره بسازیدش.
 
 این راهنما همان API فروشگاه کتاب را که در [drf-cheat-sheet](https://github.com/mohsensalare/drf-cheat-sheet) با DRF ساختیم، با Gin می‌سازد. اول کد پایتون را می‌بینید و بلافاصله زیرش معادل Go را.
 
