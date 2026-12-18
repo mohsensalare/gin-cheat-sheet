@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>[[fa.title]]</title>
+<script>
+// Runs before first paint, so the saved theme and language never flash.
+(() => {
+  const root = document.documentElement;
+  const read = k => { try { return localStorage.getItem(k) } catch { return null } };
+  const hash = location.hash.slice(1, 3);
+  const lang = ["fa", "en"].includes(hash) ? hash : read("lang") === "en" ? "en" : "fa";
+  root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
+  root.dataset.theme = read("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,[[font.Regular]]) format("woff2")}
+@font-face{font-family:Vazirmatn;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,[[font.Bold]]) format("woff2")}
+
+:root{
+  --bg:#f5f8f7; --panel:#fff; --code:#fff; --line:#d9e2df; --ink:#16231f; --muted:#5a6b66;
+  --dj:#0c6b47; --dj-wash:#e0f0e8; --go:#00708f; --go-wash:#dcf0f6;
+  --t-key:#8a3b8f; --t-str:#0c6b47; --t-num:#a4500f; --t-fn:#00628a; --t-com:#687873;
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#111917; --panel:#18221f; --code:#151e1c; --line:#2a3834; --ink:#dfe9e5; --muted:#93a59f;
+  --dj:#6fd3a5; --dj-wash:#1b3a2e; --go:#66cfec; --go-wash:#163844;
+  --t-key:#d9a0dc; --t-str:#8fd6ae; --t-num:#f0b27c; --t-fn:#7cc9ec; --t-com:#82958f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.95 Vazirmatn,system-ui,sans-serif}
+html[lang=en] body{line-height:1.75}
+html[lang=fa] [data-ui=en],html[lang=en] [data-ui=fa]{display:none!important}
+a{color:var(--go);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--go);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:"liga" 0}
+::selection{background:var(--go-wash)}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:60px;padding-inline:24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mark{margin-inline-end:auto;font-weight:700;color:var(--ink);text-decoration:none}
+.mark i{font-style:normal;color:var(--dj)} .mark b{color:var(--go)}
+.mark span{color:var(--muted);font-weight:400;padding-inline:6px}
+.bar button{min-height:40px;padding-inline:14px;border-radius:10px;font-size:15px}
+.bar button:hover{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.menu{display:none}
+
+/* Layout */
+.page{display:grid;grid-template-columns:264px minmax(0,820px);gap:72px;justify-content:center;padding-inline:24px}
+nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;padding-block:36px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+nav a{display:block;padding:5px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.6}
+nav a.l3{padding-inline-start:28px;font-size:14px}
+nav a:hover,nav a.l2{color:var(--ink)}
+nav a[aria-current]{color:var(--go);background:var(--go-wash)}
+main{padding-block:56px 120px;min-width:0}
+
+/* Hero */
+h1{margin:0 0 20px;font-size:clamp(32px,5vw,50px);line-height:1.35;font-weight:700;text-wrap:balance}
+html[lang=en] h1{line-height:1.12;letter-spacing:-.025em}
+.intro{color:var(--muted);max-width:62ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;margin:36px 0 10px;background:var(--code);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.duo>div{padding:18px 0 20px;min-width:0}
+.duo>div+div{border-left:1px solid var(--line)}
+.duo h2{all:unset;display:block;padding:0 20px 10px;font:700 14px/1.6 Vazirmatn,sans-serif}
+.duo .d h2{color:var(--dj)} .duo .g h2{color:var(--go)}
+.duo button{display:block;width:100%;padding:3px 20px;text-align:left;font:12.5px/1.8 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;transition:background .15s}
+.duo button:focus-visible{outline-offset:-2px}
+.d .on{background:var(--dj-wash)} .g .on{background:var(--go-wash)}
+.hint{margin:0;font-size:14px;color:var(--muted);min-height:2em}
+.hint strong{color:var(--ink)}
+
+/* Article */
+article h2{margin:88px 0 14px;font-size:30px;line-height:1.45;font-weight:700}
+article h3{margin:56px 0 10px;font-size:21px;line-height:1.5;font-weight:700}
+article p{margin:14px 0;text-wrap:pretty}
+article ul{margin:16px 0;padding-inline-start:22px} article li{margin:8px 0} li::marker{color:var(--go)}
+article :not(pre)>code{direction:ltr;unicode-bidi:isolate;padding:2px 6px;border-radius:6px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-size:.84em;overflow-wrap:anywhere}
+.pages{display:flex;gap:4px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+nav .pg{flex:1;text-align:center;padding-inline:6px;color:var(--ink);white-space:nowrap}
+nav .pg:hover{background:var(--panel)}
+nav .pg[aria-current]{font-weight:700}
+nav code{font-size:.92em}
+.side{display:flex;align-items:center;gap:10px;margin:32px 0 10px!important;font-weight:700;font-size:15px}
+.side::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor}
+.side.dj{color:var(--dj)} .side.go{color:var(--go)}
+
+.code{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--code);overflow:hidden}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 5px 18px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.code.python figcaption{background:var(--dj-wash);color:var(--dj)} .code.go figcaption{background:var(--go-wash);color:var(--go)}
+.copy{min-height:32px;padding-inline:12px;border-radius:8px;font-size:13px}
+.copy:hover{background:var(--panel)}
+pre{margin:0;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.75;tab-size:4;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+pre:focus-visible{outline-offset:-2px}
+.k,.kn,.kd,.kc,.kr,.ow{color:var(--t-key)} .s,.s1,.s2,.sa,.sb,.se,.si,.sr{color:var(--t-str)}
+.mi,.mf,.m,.kt{color:var(--t-num)} .nf,.nc,.nd,.nt,.fm{color:var(--t-fn)} .c1,.c,.ch,.cm,.sd{color:var(--t-com)}
+
+.table{margin:20px 0;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.75}
+th,td{padding:10px 18px;text-align:start;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:14px}
+td{border-top:1px solid var(--line)}
+article .table code{background:none;box-shadow:none;padding:0;white-space:nowrap}
+
+@media(max-width:1020px){
+  .page{grid-template-columns:minmax(0,820px);gap:0}
+  .menu{display:block}
+  nav{display:none;position:fixed;inset:60px 0 0;z-index:4;height:auto;padding:20px 24px 60px;background:var(--bg)}
+  .open nav{display:block} .open{overflow:hidden}
+  nav a{padding-block:9px}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .bar{padding-inline:12px;gap:0} .bar button{padding-inline:10px} .page{padding-inline:16px}
+  main{padding-top:36px} article h2{margin-top:68px;font-size:25px}
+  .duo{grid-template-columns:1fr} .duo>div+div{border-left:0;border-top:1px solid var(--line)}
+  pre{font-size:12.5px} th,td{padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.bar,nav,.copy{display:none!important}.page{display:block}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="index.html"><bdi dir="ltr"><i>Django</i><span>→</span><b>Gin</b></bdi></a>
+  <button type="button" class="menu" aria-expanded="false"><span data-ui="fa">فهرست</span><span data-ui="en">Contents</span></button>
+  <button type="button" id="lang"><span data-ui="fa" lang="en">English</span><span data-ui="en" lang="fa">فارسی</span></button>
+  <button type="button" id="theme"></button>
+</header>
+
+<div class="page" id="top">
+  <nav data-ui="fa" aria-label="فهرست مطالب"><div class="pages"><a class="pg" href="prerequisites.html#fa">پیش‌نیازها</a><a class="pg" href="index.html#fa">چیت‌شیت Gin</a></div>[[fa.nav]]</nav>
+  <nav data-ui="en" aria-label="Contents"><div class="pages"><a class="pg" href="prerequisites.html#en">Prerequisites</a><a class="pg" href="index.html#en">Cheat sheet</a></div>[[en.nav]]</nav>
+  <main>
+    <div data-ui="fa"><h1>[[fa.title]]</h1><div class="intro">[[fa.intro]]</div></div>
+    <div data-ui="en"><h1>[[en.title]]</h1><div class="intro">[[en.intro]]</div></div>
+
+    <!-- duo -->
+    <section class="duo" dir="ltr" aria-label="Django / Gin">
+      <div class="d"><h2>Django</h2>
+<button type="button" data-m="0">def create_book(request):</button>
+<button type="button" data-m="1">    s = BookSerializer(data=request.data)</button>
+<button type="button" data-m="2">    s.is_valid(raise_exception=True)</button>
+<button type="button" data-m="3">    s.save()</button>
+<button type="button" data-m="4">    return Response(s.data, status=201)</button>
+      </div>
+      <div class="g"><h2>Gin</h2>
+<button type="button" data-m="0">func createBook(c *gin.Context) {</button>
+<button type="button" data-m="1">    var in BookInput</button>
+<button type="button" data-m="2">    if !bind(c, &amp;in) { return }</button>
+<button type="button" data-m="3">    var book Book
+    in.Apply(&amp;book)
+    db.Create(&amp;book)</button>
+<button type="button" data-m="4">    c.JSON(201, NewBookOutput(book))</button>
+<button type="button" data-m="0">}</button>
+      </div>
+    </section>
+    <p class="hint" aria-live="polite"></p>
+    <!-- /duo -->
+
+    <article data-ui="fa">[[fa.body]]</article>
+    <article data-ui="en">[[en.body]]</article>
+  </main>
+</div>
+
+<script>
+const root = document.documentElement;
+const $$ = s => [...document.querySelectorAll(s)];
+const save = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+const TEXT = {
+  fa: {dark: "تاریک", light: "روشن", copied: "کپی شد", failed: "کپی نشد", hints: [
+    "<strong>تعریف ویو.</strong> request و response هر دو داخل c هستند.",
+    "<strong>سریالایزر.</strong> یک struct خالی که قرار است با JSON پر شود.",
+    "<strong>اعتبارسنجی.</strong> تابع bind ورودی را چک می‌کند و خودش پاسخ 400 را می‌فرستد.",
+    "<strong>ذخیره.</strong> ورودی روی مدل کپی می‌شود و بعد در دیتابیس می‌نشیند. چک خطا اینجا برای کوتاهی حذف شده است.",
+    "<strong>پاسخ.</strong> مدل به struct خروجی تبدیل می‌شود و با کد 201 برمی‌گردد."]},
+  en: {dark: "Dark", light: "Light", copied: "Copied", failed: "Copy failed", hints: [
+    "<strong>The view.</strong> Request and response both live in c.",
+    "<strong>The serializer.</strong> An empty struct, waiting to be filled from JSON.",
+    "<strong>Validation.</strong> bind checks the input and sends the 400 itself.",
+    "<strong>Saving.</strong> The input is copied onto the model, then written to the database. The error check is left out here to keep it short.",
+    "<strong>The response.</strong> The model becomes the output struct and goes back with a 201."]},
+};
+const ui = () => TEXT[root.lang];
+
+// Hero: point at a line, see its counterpart
+let line = 2;
+function pair(n) {
+  if (!document.querySelector(".duo")) return; // only the cheat sheet has it
+  line = n;
+  $$(".duo button").forEach(b => b.classList.toggle("on", +b.dataset.m === n));
+  document.querySelector(".hint").innerHTML = ui().hints[n];
+}
+$$(".duo button").forEach(b => ["mouseenter", "focus", "click"].forEach(e => b.addEventListener(e, () => pair(+b.dataset.m))));
+
+// Theme and language
+const themeBtn = document.getElementById("theme");
+function labels() {
+  themeBtn.textContent = root.dataset.theme === "dark" ? ui().light : ui().dark;
+  document.title = document.querySelector(`[data-ui=${root.lang}] h1`).textContent;
+  pair(line);
+}
+themeBtn.onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  save("theme", root.dataset.theme); labels();
+};
+function setLang(lang) {
+  root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
+  save("lang", lang); labels();
+}
+document.getElementById("lang").onclick = () => {
+  const next = root.lang === "fa" ? "en" : "fa", at = current;
+  setLang(next);
+  // Headings share numbers across languages, so you stay in the same section.
+  const target = at && document.getElementById(next + at.slice(2));
+  history.replaceState(null, "", target ? "#" + target.id : location.pathname + location.search);
+  target ? target.scrollIntoView({behavior: "instant"}) : scrollTo({top: 0, behavior: "instant"});
+  spy();
+};
+addEventListener("hashchange", () => {
+  const lang = location.hash.slice(1, 3);
+  if (TEXT[lang] && lang !== root.lang) { setLang(lang); document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
+});
+
+// Contents: menu on small screens, current section everywhere
+const menu = document.querySelector(".menu");
+const toggleMenu = open => { root.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+menu.onclick = () => toggleMenu(!root.classList.contains("open"));
+addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
+$$("nav a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
+
+let current = null, queued = false;
+function spy() {
+  queued = false;
+  const heads = $$(`article[data-ui=${root.lang}] :is(h2,h3)[id]`);
+  const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 2;
+  const now = atEnd ? heads.at(-1) : heads.filter(h => h.getBoundingClientRect().top < 120).at(-1);
+  if ((now?.id ?? null) === current) return;
+  current = now?.id ?? null;
+  if (!current) $$("nav").forEach(n => n.scrollTop = 0);
+  $$("nav a:not(.pg)").forEach(a => {
+    const on = a.getAttribute("href") === "#" + current;
+    on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    const nav = a.closest("nav");
+    if (on)
+      nav.scrollTop = a.offsetTop - nav.clientHeight / 2;
+  });
+}
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, {passive: true});
+
+// Copy buttons
+$$(".copy").forEach(b => b.onclick = async () => {
+  const old = b.textContent;
+  try { await navigator.clipboard.writeText(b.closest("figure").querySelector("code").textContent); b.textContent = ui().copied; }
+  catch { b.textContent = ui().failed; }
+  setTimeout(() => b.textContent = old, 1400);
+});
+
+labels(); spy();
+</script>
+</body>
+</html>
